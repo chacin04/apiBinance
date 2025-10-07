@@ -1,4 +1,4 @@
-from lib.binance import binanceSpot
+from librerias.binance import binanceSpot
 import logging
 
 def info_account_amount():

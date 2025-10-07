@@ -1,8 +1,8 @@
-from lib.binance import binanceSpot
+from librerias.binance import binanceSpot
 import logging
 import datetime
 
-def history_price(symbolParams: str = "BTCUSDT", interval: str = "1h"):
+def history_price(symbolParams: str = "BTCUSDT", interval: str = "1d"):
     try:
         response = binanceSpot.rest_api.klines(symbol=symbolParams, interval=interval,limit=500).data()
 
@@ -29,7 +29,12 @@ def history_price(symbolParams: str = "BTCUSDT", interval: str = "1h"):
             dato_fecha = datetime.datetime.fromtimestamp(i[0]/1000).strftime("%Y-%m-%d %H:%M:%S")
             precio_cierre= float(i[4])
             contenedor.append({"fecha": dato_fecha, "precio": precio_cierre})
+
         return contenedor
+
     except Exception as e:
         logging.error(f"history_price() error: {e}")
         return None
+
+if __name__ == "__main__":
+    print(history_price("BNBUSDT"))

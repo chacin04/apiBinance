@@ -1,5 +1,6 @@
 import logging
-from lib.binance import binanceSpot
+from librerias.binance import binanceSpot
+
 
 def ticker_price(symbolParams: str = "BTCUSDT"):
     try:

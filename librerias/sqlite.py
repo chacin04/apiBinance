@@ -115,7 +115,7 @@ def eliminar_ordenes():
         
         con.close()
         return True
-        
+
     except Exception as e:
         logger.error(f"❌ Error eliminando órdenes: {e}")
         return None
